@@ -1,0 +1,42 @@
+title: RabbitMQ Management API Administrator User Created (GHSA-cfvg-5q96-8mhm post-exploitation)
+id: 7b3f0d26-8a51-4e94-b2c7-1d6e9a4f50c8
+name: rabbitmq_admin_user_created
+status: experimental
+description: |
+    Detects creation of a RabbitMQ user with the administrator tag via the management HTTP API
+    (PUT /api/users/<name>). After minting a privileged token through the unauthenticated OAuth2 token-endpoint proxy
+    (GHSA-cfvg-5q96-8mhm), the public PoC persists access by creating an administrator account (the PoC used the name
+    "poc" via PUT /api/users/poc). Administrators legitimately provision users this way, so this is a MEDIUM-fidelity
+    pivot, not a standalone alert. Correlate with the token-proxy rule
+    (web_rabbitmq_oauth2_token_proxy_privileged_grant.yml) from the same source/window, and baseline your real admin-
+    provisioning sources. A new administrator account that does not correlate to a known admin session is high priority.
+references:
+    - https://github.com/rabbitmq/rabbitmq-server/security/advisories/GHSA-cfvg-5q96-8mhm
+author: Lars Ostmann
+date: 2026-12-01
+tags:
+    - attack.persistence
+    - attack.t1136.001
+    - attack.privilege-escalation
+    - detection.emerging-threats
+logsource:
+    category: webserver
+    definition: >
+        Requires request-body capture on the RabbitMQ management port (default 15672). The administrator tag is set in
+        the PUT body. Map cs-uri / cs-request-body to your backend's fields.
+detection:
+    selection_endpoint:
+        cs-method: 'PUT'
+        cs-uri|contains: '/api/users/'
+    selection_admin:
+        cs-request-body|contains: 'administrator'
+    condition: selection_endpoint and selection_admin
+fields:
+    - cs-method
+    - cs-uri
+    - cs-request-body
+    - sc-status
+    - src_ip
+falsepositives:
+    - Legitimate administrator provisioning via the management API or UI (baseline and allowlist known admin sources; correlate with the token-proxy rule)
+level: medium

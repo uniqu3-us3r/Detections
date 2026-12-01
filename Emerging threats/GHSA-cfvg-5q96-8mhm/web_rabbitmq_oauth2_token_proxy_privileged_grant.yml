@@ -1,0 +1,50 @@
+title: RabbitMQ Management Unauthenticated OAuth2 Token-Proxy Privileged Grant (GHSA-cfvg-5q96-8mhm)
+id: 5c1e9a74-2f83-4b60-9d41-7a2e6c0f3b19
+name: rabbitmq_token_proxy_privileged_grant
+status: experimental
+description: |
+    Detects an unauthenticated POST to the RabbitMQ management OAuth2 token-endpoint proxy
+    (/js/oidc-oauth/token-endpoint/) with a grant_type of client_credentials or password
+    (GHSA-cfvg-5q96-8mhm, CVSS 9.1, no CVE). The route has no auth context, so the broker
+    injects its own client secret and relays the request, minting an admin-scoped JWT usable
+    on both the management API and AMQP. Those grant types are the discriminator: legit UI
+    flows only use authorization_code / refresh_token, which is all the fix (4.4.1 / 4.3.8 /
+    4.2.13) still allows. Only affects brokers with OAuth2 + a confidential client secret
+    configured. Requires management-port request-body capture; the grant_type is in the form body.
+references:
+    - https://github.com/rabbitmq/rabbitmq-server/security/advisories/GHSA-cfvg-5q96-8mhm
+author: Lars Ostmann
+date: 2026-12-01
+tags:
+    - attack.initial-access
+    - attack.t1190
+    - attack.credential-access
+    - attack.t1528
+    - attack.privilege-escalation
+    - detection.emerging-threats
+logsource:
+    category: webserver
+    definition: >
+        Requires request-body capture on the RabbitMQ management port (default 15672), via a WAF/reverse-proxy or
+        enriched access logs that record the POST body. The grant_type marker lives in the form body, not the URI, so
+        plain access logs will not see it. Map cs-uri / cs-request-body to your backend's fields.
+detection:
+    selection_anchor:
+        cs-method: 'POST'
+        cs-uri|contains:
+            - '/js/oidc-oauth/token-endpoint/'
+            - '/js/oidc-oauth/token-endpoint%2f'
+    selection_grant:
+        cs-request-body|contains:
+            - 'grant_type=client_credentials'
+            - 'grant_type=password'
+    condition: selection_anchor and selection_grant
+fields:
+    - cs-method
+    - cs-uri
+    - cs-request-body
+    - sc-status
+    - src_ip
+falsepositives:
+    - None
+level: high
