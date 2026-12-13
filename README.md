@@ -7,9 +7,9 @@ proof-of-concept behavior, and organized one folder per CVE.
 
 ## Layout
 
-- `Vulnerabilities/<Vendor or software>/<CVE>/` — CVE detections grouped by affected vendor
-  (e.g. `Vulnerabilities/Citrix/CVE-2026-88779/`).
-- `Emerging threats/<Vendor or software>/<threat or campaign>/` — active, time-sensitive threats and tracked campaigns, grouped the same way.
+- `Vulnerabilities/<Software>/<CVE>/` — CVE detections grouped by affected product
+  (e.g. `Vulnerabilities/NetScaler/CVE-2026-88779/`).
+- `Emerging threats/<Software>/<threat or campaign>/` — active, time-sensitive threats and tracked campaigns, grouped the same way.
 
 ## Conventions
 
