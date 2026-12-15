@@ -35,7 +35,7 @@ falsepositives:
   - Legitimate appliance XML/DTD fetches from vendor or approved internal hosts (baseline and allowlist)
 level: high
 tags:
-  - attack.initial_access
+  - attack.initial-access
   - attack.exfiltration
   - attack.t1190
   - attack.t1048
