@@ -32,5 +32,5 @@ falsepositives:
   - Legitimate appliance log submissions will match the endpoint/method but not the external-schema anomaly
 level: medium
 tags:
-  - attack.initial_access
+  - attack.initial-access
   - attack.t1190

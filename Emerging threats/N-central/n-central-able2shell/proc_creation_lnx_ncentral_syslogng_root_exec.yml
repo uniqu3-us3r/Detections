@@ -40,7 +40,7 @@ falsepositives:
   - Legitimate syslog-ng helper invocations (allowlist by full path / command line)
 level: critical
 tags:
-  - attack.privilege_escalation
+  - attack.privilege-escalation
   - attack.execution
   - attack.t1068
   - attack.t1059.004

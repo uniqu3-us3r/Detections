@@ -30,5 +30,5 @@ falsepositives:
 level: critical
 tags:
   - attack.persistence
-  - attack.privilege_escalation
+  - attack.privilege-escalation
   - attack.t1136

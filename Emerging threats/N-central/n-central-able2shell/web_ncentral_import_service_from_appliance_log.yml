@@ -28,5 +28,5 @@ falsepositives:
   - Authorized service imports (should not reference the applianceLog path)
 level: high
 tags:
-  - attack.initial_access
+  - attack.initial-access
   - attack.t1190
