@@ -1,11 +1,10 @@
 title: N-central Service Import From Staged Appliance Log File
 id: 8c42e6b1-5d79-4a3f-b1e2-0c9d7a6f3b21
 status: experimental
-description: >
-  Detects ImportServiceFromFile SOAP operations on /dms/services/ServerUI where the
-  FilePath points into the applianceLog directory - the trigger used to parse an
-  attacker-staged file and reach XML external-entity processing. Requires WAF / proxy
-  request-body capture.
+description: |
+    Detects ImportServiceFromFile SOAP operations on /dms/services/ServerUI where the FilePath
+    points into the applianceLog directory - the trigger used to parse an attacker-staged file
+    and reach XML external-entity processing. Requires WAF / proxy request-body capture.
 author: Lars Ostmann
 date: 2026/11/10
 references:

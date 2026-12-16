@@ -1,12 +1,12 @@
 title: N-central Application Administrator Creation Via ServerEI2 userAdd
 id: 1e4b8a60-7c3d-42f9-a5e1-6f0c2b9d8a47
 status: experimental
-description: >
-  Detects a userAdd SOAP call to the N-central ServerEI2 endpoint creating an
-  administrator (userroleID 1002). This is the privilege-gain stage of the chain and is
-  an APPLICATION-level account add - it never creates a Linux/sudo OS account, so OS
-  account-creation rules will miss it. Requires WAF / proxy request-body capture.
-  Pair with the application audit-log variant for higher fidelity.
+description: |
+    Detects a userAdd SOAP call to the N-central ServerEI2 endpoint creating an administrator
+    (userroleID 1002). This is the privilege-gain stage of the chain and is an APPLICATION-level
+    account add - it never creates a Linux/sudo OS account, so OS account-creation rules will
+    miss it. Requires WAF / proxy request-body capture. Pair with the application audit-log
+    variant for higher fidelity.
 author: Lars Ostmann
 date: 2026/11/10
 references:

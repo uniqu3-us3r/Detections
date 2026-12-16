@@ -2,12 +2,13 @@ title: RabbitMQ OAuth2 Token Mint Followed By Admin User Creation (GHSA-cfvg-5q9
 id: 9a40e7c1-5b62-4d38-8f0a-1c7e3b9d6420
 status: experimental
 description: |
-    Correlates the two observable steps of the GHSA-cfvg-5q96-8mhm exploitation chain from a single source: a
-    privileged-grant request to the unauthenticated OAuth2 token-endpoint proxy (token minting), followed by creation
-    of an administrator account via the management API (persistence), within a short window. Either base event alone
-    is lower confidence - admins legitimately create users, and a single token-endpoint error could be noise - but the
-    ordered pair (mint -> persist) from one src_ip is high-fidelity exploitation. This elevates the medium admin-
-    creation pivot to a confirmed-chain alert when it follows a token mint.
+    Correlates the two observable steps of the GHSA-cfvg-5q96-8mhm chain from one source: a
+    privileged-grant request to the unauthenticated OAuth2 token-endpoint proxy (token minting),
+    followed within a short window by administrator creation via the management API
+    (persistence). Either event alone is lower confidence, since admins create users and a
+    single token-endpoint error can be noise, but the ordered pair from one src_ip is
+    high-fidelity exploitation and elevates the medium admin-creation pivot to a confirmed-chain
+    alert.
 references:
     - https://github.com/rabbitmq/rabbitmq-server/security/advisories/GHSA-cfvg-5q96-8mhm
 author: Lars Ostmann

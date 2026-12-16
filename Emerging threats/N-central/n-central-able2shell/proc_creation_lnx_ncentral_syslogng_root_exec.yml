@@ -1,14 +1,13 @@
 title: N-central Root Code Execution Via syslog-ng Audit Export Injection
 id: 9d1f3a7c-6e82-4b05-a4d9-1c7e5b2f8a30
 status: experimental
-description: >
-  Detects root code execution stemming from the Able2Shell Audit Export / syslog-ng
-  injection and passwordless syslog-installer paths. N-central interpolates an unsanitized
-  serverIp into a generated syslog-ng config; a program() destination then runs as root
-  when syslog-ng reloads, under SELinux context syslogd_t. Two detections: a child process
-  spawned under syslogd_t that is not syslog-ng itself, and anomalous program() directives
-  in the generated syslog-ng configuration files. Requires auditd / Sysmon-for-Linux and,
-  for the config arm, file-integrity monitoring on /etc/syslog-ng/.
+description: |
+    Detects root code execution from the Able2Shell Audit Export syslog-ng injection and
+    passwordless syslog-installer paths. N-central interpolates an unsanitized serverIp into a
+    generated syslog-ng config, and a program() destination then runs as root under SELinux
+    context syslogd_t when syslog-ng reloads. Matches a child of syslogd_t that is not syslog-ng
+    itself, and anomalous program() directives in the generated config files. Requires auditd or
+    Sysmon for Linux, plus file integrity monitoring on /etc/syslog-ng/ for the config arm.
 author: Lars Ostmann
 date: 2026/11/10
 references:

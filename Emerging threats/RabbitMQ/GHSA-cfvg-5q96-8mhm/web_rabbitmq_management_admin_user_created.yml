@@ -3,13 +3,12 @@ id: 7b3f0d26-8a51-4e94-b2c7-1d6e9a4f50c8
 name: rabbitmq_admin_user_created
 status: experimental
 description: |
-    Detects creation of a RabbitMQ user with the administrator tag via the management HTTP API
-    (PUT /api/users/<name>). After minting a privileged token through the unauthenticated OAuth2 token-endpoint proxy
-    (GHSA-cfvg-5q96-8mhm), the public PoC persists access by creating an administrator account (the PoC used the name
-    "poc" via PUT /api/users/poc). Administrators legitimately provision users this way, so this is a MEDIUM-fidelity
-    pivot, not a standalone alert. Correlate with the token-proxy rule
-    (web_rabbitmq_oauth2_token_proxy_privileged_grant.yml) from the same source/window, and baseline your real admin-
-    provisioning sources. A new administrator account that does not correlate to a known admin session is high priority.
+    Detects creation of a RabbitMQ user with the administrator tag via the management API (PUT
+    /api/users/<name>). After minting a privileged token through the unauthenticated OAuth2
+    token-endpoint proxy (GHSA-cfvg-5q96-8mhm), the public PoC persists access by creating an
+    administrator (PUT /api/users/poc). Administrators legitimately provision users this way, so
+    this is a medium-fidelity pivot, not a standalone alert. Correlate with the token-proxy rule
+    from the same source and baseline real provisioning sources.
 references:
     - https://github.com/rabbitmq/rabbitmq-server/security/advisories/GHSA-cfvg-5q96-8mhm
 author: Lars Ostmann

@@ -1,12 +1,12 @@
 title: N-central MMS Installation Log Submission With External Schema Reference
 id: 3b9a1f7e-2c84-4d16-9f0a-7e5b1c2d4a88
 status: experimental
-description: >
-  Detects ApplianceLogSubmit INSTALLATION_LOG submissions to the N-central MMS SOAP
-  endpoint whose (base64) payload decodes to a <service> element carrying an external
-  noNamespaceSchemaLocation. Benign appliance log submissions are extremely common, so
-  the anomaly is the external schema reference, not the method itself. Requires a WAF /
-  proxy that captures and (ideally) decodes request bodies.
+description: |
+    Detects ApplianceLogSubmit INSTALLATION_LOG submissions to the N-central MMS SOAP endpoint
+    whose (base64) payload decodes to a <service> element carrying an external
+    noNamespaceSchemaLocation. Benign appliance log submissions are extremely common, so the
+    anomaly is the external schema reference, not the method itself. Requires a WAF / proxy that
+    captures and (ideally) decodes request bodies.
 author: Lars Ostmann
 date: 2026/11/10
 references:

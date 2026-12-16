@@ -4,13 +4,12 @@ name: rabbitmq_token_proxy_privileged_grant
 status: experimental
 description: |
     Detects an unauthenticated POST to the RabbitMQ management OAuth2 token-endpoint proxy
-    (/js/oidc-oauth/token-endpoint/) with a grant_type of client_credentials or password
+    (/js/oidc-oauth/token-endpoint/) with grant_type client_credentials or password
     (GHSA-cfvg-5q96-8mhm, CVSS 9.1, no CVE). The route has no auth context, so the broker
-    injects its own client secret and relays the request, minting an admin-scoped JWT usable
-    on both the management API and AMQP. Those grant types are the discriminator: legit UI
-    flows only use authorization_code / refresh_token, which is all the fix (4.4.1 / 4.3.8 /
-    4.2.13) still allows. Only affects brokers with OAuth2 + a confidential client secret
-    configured. Requires management-port request-body capture; the grant_type is in the form body.
+    injects its own client secret and mints an admin-scoped JWT valid for the management API and
+    AMQP. Legitimate UI flows only use authorization_code or refresh_token, which is all the fix
+    (4.4.1, 4.3.8, 4.2.13) allows. Affects brokers with OAuth2 and a confidential client secret.
+    Requires request-body capture.
 references:
     - https://github.com/rabbitmq/rabbitmq-server/security/advisories/GHSA-cfvg-5q96-8mhm
 author: Lars Ostmann

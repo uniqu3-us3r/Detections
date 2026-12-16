@@ -1,10 +1,10 @@
 title: N-central nable Service Account Spawns Interpreter
 id: a7f0c3d2-91b6-4e58-8c14-2d6b9e0a7f33
 status: experimental
-description: >
-  Detects shell / interpreter / downloader execution under the nable service account
-  (uid 992 in disclosed PoC output) - the command-execution stage of the chain. Baseline
-  legitimate nable maintenance commands before enabling.
+description: |
+    Detects shell / interpreter / downloader execution under the nable service account (uid 992
+    in disclosed PoC output) - the command-execution stage of the chain. Baseline legitimate
+    nable maintenance commands before enabling.
 author: Lars Ostmann
 date: 2026/11/10
 references:

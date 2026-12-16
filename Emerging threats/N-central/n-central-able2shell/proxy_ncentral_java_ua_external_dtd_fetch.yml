@@ -1,13 +1,13 @@
 title: N-central Appliance Outbound XXE Callback Fetching External DTD/XML
 id: 2c7b5e94-8a1f-4d63-b0e2-9f4a1c6d3e78
 status: experimental
-description: >
-  Detects the N-central appliance making outbound HTTP requests carrying the DMS Java
-  user-agent (Java/21.0.13 observed) to fetch an external .dtd or .xml document. This is
-  the resolved-XXE signal common to the service-import, SIS repository, and custom-service
-  XXE sinks - the appliance should never fetch remote DTD/XML from arbitrary hosts. More
-  reliable than WAF body inspection, which the disclosed chains evade via gzip-compressed
-  SOAP bodies and legitimate endpoint URIs. Baseline legitimate vendor destinations first.
+description: |
+    Detects the N-central appliance making outbound HTTP requests carrying the DMS Java
+    user-agent (Java/21.0.13 observed) to fetch an external .dtd or .xml document. This is the
+    resolved-XXE signal common to the service-import, SIS repository, and custom-service XXE
+    sinks - the appliance should never fetch remote DTD/XML from arbitrary hosts. More reliable
+    than WAF body inspection, which the disclosed chains evade via gzip-compressed SOAP bodies
+    and legitimate endpoint URIs. Baseline legitimate vendor destinations first.
 author: Lars Ostmann
 date: 2026/11/10
 references:

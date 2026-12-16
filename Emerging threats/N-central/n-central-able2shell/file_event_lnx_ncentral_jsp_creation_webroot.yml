@@ -1,15 +1,14 @@
 title: N-central Unexpected JSP File Creation In Jetty Webroot
 id: 6d63d8a1-3c61-4e9e-a31e-9b2f4c7a1d05
 status: experimental
-description: >
-  Detects creation of a .jsp file anywhere under the N-central Jetty webroot
-  (/opt/nable/webapps/ROOT/). Multiple Able2Shell chains drop executable JSP web shells
-  here - the XXE chain stages into applianceLog/, while the SIS GenericFiles traversal,
-  File Repository traversal, and backup-restore Perl paths write JSPs elsewhere in the
-  tree (including tmp/). No legitimate N-central function writes a JSP into the webroot.
-  Files are often deleted immediately after execution, so alert on CREATE (and, where
-  sequence telemetry allows, create-then-delete in quick succession). Requires auditd /
-  Sysmon-for-Linux file monitoring on the appliance, not present by default.
+description: |
+    Detects creation of a .jsp file under the N-central Jetty webroot
+    (/opt/nable/webapps/ROOT/). Several Able2Shell chains drop JSP web shells here: the XXE
+    chain stages into applianceLog/, while the SIS GenericFiles traversal, File Repository
+    traversal and backup-restore Perl paths write elsewhere in the tree, including tmp/. No
+    legitimate N-central function writes a JSP into the webroot. Shells are often deleted right
+    after use, so alert on creation. Requires auditd or Sysmon for Linux file monitoring on the
+    appliance, which is not present by default.
 author: Lars Ostmann
 date: 2026/11/10
 references:
